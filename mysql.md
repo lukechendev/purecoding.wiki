@@ -5,7 +5,7 @@ sudo mysql_secure_installation
 ```
 password validation policy:
 LOW    Length >= 8
-root/root
+root/ioj^*^hio9@@%87r328oh
 
 ```
 sudo mysql -u root -p 
@@ -14,8 +14,11 @@ sudo mysql
 
 mysql> CREATE USER 'mysqluser1'@'localhost' IDENTIFIED BY 'testtest1';
 ALTER USER 'mysqluser1'@'localhost' IDENTIFIED WITH mysql_native_password BY 'testtest1';
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'ioj^*^hio9@@%87r328oh';
 
-mysql> GRANT CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'mysqluser1'@'localhost' WITH GRANT OPTION;
+mysql> REVOKE ALL on *.* FROM 'mysqluser1'@'localhost';
+mysql> GRANT CREATE, CREATE VIEW, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'mysqluser1'@'localhost' WITH GRANT OPTION;
+mysql> GRANT ALL on *.* TO 'mysqluser1'@'localhost' WITH GRANT OPTION;
 mysql> FLUSH PRIVILEGES;
 
 mysql -u mysqluser1 -p
@@ -46,3 +49,13 @@ Uptime:			25 min 7 sec
 Threads: 2  Questions: 35  Slow queries: 0  Opens: 130  Flush tables: 3  Open tables: 51  Queries per second avg: 0.023
 ```
 
+MySQL sample db
+https://dev.mysql.com/doc/employee/en/employees-installation.html
+
+MySQL python connector
+https://dev.mysql.com/downloads/connector/python/
+https://dev.mysql.com/doc/connector-python/en/connector-python-example-connecting.html
+
+```
+
+```
