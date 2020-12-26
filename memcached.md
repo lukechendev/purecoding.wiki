@@ -2,6 +2,7 @@ https://github.com/memcached/memcached/wiki
 
 https://realpython.com/python-memcache-efficient-caching/
 
+https://pymemcache.readthedocs.io/en/latest/getting_started.html
 ```
 lchen154@ubuntu:~/Downloads$ pip3 install pymemcache
 lchen154@ubuntu:~/Downloads$ python3
