@@ -19,6 +19,12 @@ mysql> GRANT CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT, REFERENCES, RE
 mysql> FLUSH PRIVILEGES;
 
 mysql -u mysqluser1 -p
+
+show databases;
+use mysql # use my db
+show tables;
+
+
 ```
 
 ```
