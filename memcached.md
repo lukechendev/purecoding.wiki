@@ -5,25 +5,12 @@ https://realpython.com/python-memcache-efficient-caching/
 https://pymemcache.readthedocs.io/en/latest/getting_started.html
 ```
 lchen154@ubuntu:~/Downloads$ pip3 install pymemcache
-lchen154@ubuntu:~/Downloads$ python3
->>> from pymemcache.client import base
->>> client = base.Client(('localhost', 11211))
->>> data1 = ["apple", "banana", "cherry"]
->>> client.set('data1', data1)
-True
->>> client.get('data1')
-b"['apple', 'banana', 'cherry']"
->>> data = client.get('data1')
->>> data
-b"['apple', 'banana', 'cherry']"
->>> client.set('data2', 'Hungry birds')
-True
->>> client.get('data2')
-b'Hungry birds'
 ```
 
 https://readthedocs.org/projects/pymemcache/downloads/pdf/latest/
 ```
+import json
+from pymemcache.client.base import Client
 class JsonSerde(object):
 	def serialize(self, key, value):
 		if isinstance(value, str):
@@ -36,9 +23,26 @@ class JsonSerde(object):
 			return json.loads(value)
 		raise Exception("Unknown serialization format")
 
+client = Client(('localhost', 11211), serde=JsonSerde())
+client.set('key', {'a':'b', 'c':'d'})
+result = client.get('key')
+>>> result['a']
+'b'
+```
+```
+from pymemcache.client.base import Client
+from pymemcache import serde
+client = Client(('localhost', 11211), serde=serde.pickle_serde)
+>>> client.set('key', ['aaa', 'bbb', 'ccc'])
+True
+>>> client.get('key')
+['aaa', 'bbb', 'ccc']
+>>> client.get('key')[1]
+'bbb'
 ```
 
 
+Alternatively:
 https://pypi.org/project/python3-memcached/
 ```
 lchen154@ubuntu:~/Downloads$ pip3 install python3-memcached
