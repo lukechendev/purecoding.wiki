@@ -2,7 +2,7 @@ https://github.com/memcached/memcached/wiki
 
 https://realpython.com/python-memcache-efficient-caching/
 
-`
+```
 lchen154@ubuntu:~/Downloads$ pip3 install pymemcache
 lchen154@ubuntu:~/Downloads$ python3
 >>> from pymemcache.client import base
@@ -19,4 +19,4 @@ b"['apple', 'banana', 'cherry']"
 True
 >>> client.get('data2')
 b'Hungry birds'
-`
+```
