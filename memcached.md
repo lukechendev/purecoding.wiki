@@ -20,3 +20,16 @@ True
 >>> client.get('data2')
 b'Hungry birds'
 ```
+
+https://pypi.org/project/python3-memcached/
+```
+lchen154@ubuntu:~/Downloads$ pip3 install python3-memcached
+>>> import memcache
+>>> client = memcache.Client(['localhost:11211'])
+>>> client.get('data1')
+"['apple', 'banana', 'cherry']"
+>>> data = client.get('data1')
+>>> data
+"['apple', 'banana', 'cherry']"
+
+```
