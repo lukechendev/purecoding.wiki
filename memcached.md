@@ -61,6 +61,9 @@ https://pypi.org/project/python3-memcached/
 
 ```
 $ pip3 install python3-memcached
+```
+
+```
 >>> import memcache
 >>> client = memcache.Client(['localhost:11211'])
 >>> data1 = ["apple", "banana", "cherry"]
