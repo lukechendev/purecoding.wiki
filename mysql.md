@@ -4,19 +4,16 @@ https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-
 sudo mysql_secure_installation
 ```
 password validation policy:
-
 LOW    Length >= 8
-
-root/ioj^*^hio9@@%87r328oh
 
 ```
 sudo mysql -u root -p 
 # or
 sudo mysql
 
-mysql> CREATE USER 'mysqluser1'@'localhost' IDENTIFIED BY 'testtest1';
-ALTER USER 'mysqluser1'@'localhost' IDENTIFIED WITH mysql_native_password BY 'testtest1';
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'ioj^*^hio9@@%87r328oh';
+mysql> CREATE USER 'mysqluser1'@'localhost' IDENTIFIED BY 'xxxxxxxx';
+ALTER USER 'mysqluser1'@'localhost' IDENTIFIED WITH mysql_native_password BY 'xxxxxxxx';
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'xxxxxxxx';
 
 mysql> REVOKE ALL on *.* FROM 'mysqluser1'@'localhost';
 mysql> GRANT CREATE, CREATE VIEW, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'mysqluser1'@'localhost' WITH GRANT OPTION;
@@ -33,7 +30,7 @@ show tables;
 ```
 
 ```
-lchen154@ubuntu:~/Downloads$ sudo mysqladmin -p -u mysqluser1 version
+$ sudo mysqladmin -p -u mysqluser1 version
 Enter password: 
 mysqladmin  Ver 8.0.22-0ubuntu0.20.04.3 for Linux on x86_64 ((Ubuntu))
 Copyright (c) 2000, 2020, Oracle and/or its affiliates. All rights reserved.
