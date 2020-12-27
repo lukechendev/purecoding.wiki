@@ -4,7 +4,9 @@ https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-
 sudo mysql_secure_installation
 ```
 password validation policy:
+
 LOW    Length >= 8
+
 root/ioj^*^hio9@@%87r328oh
 
 ```
