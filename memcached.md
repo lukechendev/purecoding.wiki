@@ -76,3 +76,5 @@ True
 "['apple', 'banana', 'cherry']"
 ```
 
+# My Examples
+https://github.com/lukechendev/purecoding/blob/master/workspace_systemdesign/memcached/a02_query_employees.py
