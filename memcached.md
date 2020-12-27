@@ -10,6 +10,8 @@ $ memcached
 
 # memcached client in python
 
+## pymemcache
+
 https://realpython.com/python-memcache-efficient-caching/
 https://pymemcache.readthedocs.io/en/latest/getting_started.html
 
@@ -53,8 +55,10 @@ True
 ```
 
 
-Alternatively:
+## python3-memcached
+
 https://pypi.org/project/python3-memcached/
+
 ```
 $ pip3 install python3-memcached
 >>> import memcache
