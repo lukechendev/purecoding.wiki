@@ -1,5 +1,11 @@
 https://github.com/memcached/memcached/wiki
 
+```
+$ ls -la /usr/local/bin/memcached 
+-rwxr-xr-x 1 root root 1356496 Dec 26 14:53 /usr/local/bin/memcached
+$ memcached
+```
+
 https://realpython.com/python-memcache-efficient-caching/
 
 https://pymemcache.readthedocs.io/en/latest/getting_started.html
