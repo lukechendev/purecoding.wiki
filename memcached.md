@@ -4,7 +4,7 @@ https://realpython.com/python-memcache-efficient-caching/
 
 https://pymemcache.readthedocs.io/en/latest/getting_started.html
 ```
-lchen154@ubuntu:~/Downloads$ pip3 install pymemcache
+$ pip3 install pymemcache
 ```
 
 https://readthedocs.org/projects/pymemcache/downloads/pdf/latest/
@@ -45,7 +45,7 @@ True
 Alternatively:
 https://pypi.org/project/python3-memcached/
 ```
-lchen154@ubuntu:~/Downloads$ pip3 install python3-memcached
+$ pip3 install python3-memcached
 >>> import memcache
 >>> client = memcache.Client(['localhost:11211'])
 >>> data1 = ["apple", "banana", "cherry"]
