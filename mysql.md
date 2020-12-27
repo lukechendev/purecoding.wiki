@@ -55,6 +55,6 @@ MySQL python connector
 https://dev.mysql.com/downloads/connector/python/
 https://dev.mysql.com/doc/connector-python/en/connector-python-example-connecting.html
 
-```
+My examples:
+https://github.com/lukechendev/purecoding/blob/master/workspace_systemdesign/memcached/a01_query_employees.py
 
-```
