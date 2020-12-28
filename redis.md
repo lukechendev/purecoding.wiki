@@ -2,26 +2,39 @@ https://redis.io/
 
 # Build
 (download redis-6.0.9.tar.gz)
+
+```
 make
 make test
+```
 
 Pre-requisition:
+```
 sudo apt-get install tcl
+```
 
 Alternatively
+```
 $ sudo add-apt-repository ppa:redislabs/redis
 $ sudo apt-get update
 $ sudo apt-get install redis
+```
 
 # Run
+```
 $ pwd
 ~/redis-6.0.9/src
 $ ./redis-server 
+```
 
 # Client
 
 ## command line
-src/redis-cli
+```
+$ pwd
+~/redis-6.0.9/src
+$ ./redis-cli
+```
 
 ## python
 https://redislabs.com/lp/python-redis/
