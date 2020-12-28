@@ -14,8 +14,9 @@ $ sudo apt-get update
 $ sudo apt-get install redis
 
 # Run
-
-src/redis-server
+$ pwd
+~/redis-6.0.9/src
+$ ./redis-server 
 
 # Client
 
