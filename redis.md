@@ -3,14 +3,14 @@ https://redis.io/
 # Build
 (download redis-6.0.9.tar.gz)
 
-```
-make
-make test
-```
-
 Pre-requisition:
 ```
 sudo apt-get install tcl
+```
+
+```
+make
+make test
 ```
 
 Alternatively
@@ -26,6 +26,9 @@ $ pwd
 ~/redis-6.0.9/src
 $ ./redis-server 
 ```
+
+# The official Redis command documentation
+https://redis.io/commands
 
 # Client
 
