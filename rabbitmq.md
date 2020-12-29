@@ -3,11 +3,14 @@ https://www.rabbitmq.com/
 # Download and Installation
 https://www.rabbitmq.com/download.html
 
-# Start & Stop & Diagnostics
+# Start & Stop
 ```
 $ sudo service rabbitmq-server stop
 $ sudo service rabbitmq-server start
 ```
+
+# Diagnostics and Health Checks
+https://www.rabbitmq.com/monitoring.html#health-checks
 
 ```
 $ sudo service rabbitmq-server status
@@ -133,7 +136,9 @@ Listeners
 Interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
 Interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
 ```
-
+```
+sudo rabbitmq-diagnostics environment
+```
 
 
 # Tutorials
