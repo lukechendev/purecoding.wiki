@@ -40,6 +40,7 @@ $ ./redis-cli
 https://redislabs.com/lp/python-redis/
 
 python API
+
 https://github.com/andymccurdy/redis-py/blob/master/redis/client.py
 
 ```
