@@ -22,9 +22,7 @@ $ sudo apt-get install redis
 
 # Run
 ```
-$ pwd
-~/redis-6.0.9/src
-$ ./redis-server 
+$ ~/redis-6.0.9/src/redis-server
 ```
 
 # The official Redis command documentation
