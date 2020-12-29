@@ -1,13 +1,13 @@
 https://redis.io/
 
 # Build
-(download redis-6.0.9.tar.gz)
+Download redis-6.0.9.tar.gz or latest
 
 Pre-requisition:
 ```
 sudo apt-get install tcl
 ```
-
+Build:
 ```
 make
 make test
