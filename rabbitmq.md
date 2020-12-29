@@ -5,9 +5,11 @@ https://www.rabbitmq.com/download.html
 
 # Start
 ```
-$ service rabbitmq-server start
-$ systemctl |grep rabbit
-  rabbitmq-server.service                                                                          loaded active running   RabbitMQ broker 
+$ sudo service rabbitmq-server stop
+$ sudo service rabbitmq-server start
+$ sudo service rabbitmq-server status
+$ systemctl |grep rabbitmq-server
+  rabbitmq-server.service                                                                          loaded active running   RabbitMQ broker
 ```
 
 # Tutorials
