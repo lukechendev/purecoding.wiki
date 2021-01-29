@@ -139,6 +139,14 @@ Interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
 ```
 sudo rabbitmq-diagnostics environment
 ```
+```
+$ sudo rabbitmqctl list_queues
+[sudo] password for lchen154: 
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages
+hello	2
+```
 
 
 # Tutorials
