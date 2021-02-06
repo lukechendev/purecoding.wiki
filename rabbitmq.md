@@ -147,7 +147,13 @@ Listing queues for vhost / ...
 name	messages
 hello	2
 ```
-
+```
+$ sudo rabbitmqctl list_queues name messages_ready messages_unacknowledged
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages_ready	messages_unacknowledged
+hello	0	20
+```
 
 # Tutorials
 https://www.rabbitmq.com/getstarted.html
@@ -158,6 +164,7 @@ https://www.rabbitmq.com/tutorials/tutorial-one-python.html
 ```
 python -m pip install pika --upgrade
 ```
+
 # Questions?
 * Looks like newly added worker doesn't immediately handle existing tasks in the queue. But have to wait for new tasks to be added.
 https://github.com/lukechendev/purecoding/blob/master/workspace_systemdesign/rabbitmq/a02_multi_tasks.py
