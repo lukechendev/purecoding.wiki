@@ -162,5 +162,6 @@ python -m pip install pika --upgrade
 * Looks like newly added worker doesn't immediately handle existing tasks in the queue. But have to wait for new tasks to be added.
 https://github.com/lukechendev/purecoding/blob/master/workspace_systemdesign/rabbitmq/a02_multi_tasks.py
 https://github.com/lukechendev/purecoding/blob/master/workspace_systemdesign/rabbitmq/a02_worker.py
+
 Note: By default, RabbitMQ will queue tasks for existing online consumers right away. So when a new consumer joins, it will only receive new tasks.
 
