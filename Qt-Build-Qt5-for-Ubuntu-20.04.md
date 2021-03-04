@@ -40,7 +40,7 @@ Qt supports out-of-source shadow builds, so that's set up here.
 cd ..
 mkdir build
 cd build
-../qt5/configure -prefix /opt/Qt5.9 -opensource -confirm-license -optimized-qmake -developer-build -nomake examples -nomake tests
+../qt5/configure -prefix /opt/Qt5.15.2 -opensource -confirm-license -optimized-qmake -developer-build -nomake examples -nomake tests
 ```
 Configure options can change as needed.  This example sets up a debug developer build with no extra features in particular.  "Prefix" sets the install directory, /opt is a pretty normal default location, but it can be changed to anywhere that's convenient.
 
