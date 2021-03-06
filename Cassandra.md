@@ -124,5 +124,24 @@ cqlsh:tutorialspoint> select * from emp where emp_city = 'Hyderabad' ALLOW FILTE
 
 (2 rows)
 ```
+```
+cqlsh:tutorialspoint> create index city on emp (emp_city);
 
+```
+cqlsh:tutorialspoint> select * from emp where emp_city = 'Hyderabad';
+
+ emp_id | emp_city  | emp_name | emp_phone  | emp_sal
+--------+-----------+----------+------------+---------
+      1 | Hyderabad |      ram | 9848022338 |   50000
+      2 | Hyderabad |    robin | 9848022339 |   40000
+
+(2 rows)
+cqlsh:tutorialspoint> select * from emp where emp_name = 'ram';
+
+ emp_id | emp_city  | emp_name | emp_phone  | emp_sal
+--------+-----------+----------+------------+---------
+      1 | Hyderabad |      ram | 9848022338 |   50000
+
+(1 rows)
+```
 
