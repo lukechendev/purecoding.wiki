@@ -42,6 +42,7 @@ $ cqlsh
 https://www.tutorialspoint.com/cassandra/
 
 ## Case study
+## cqlsh connect to a cluster
 ```
 lchen154@ubuntu:~$ cqlsh
 Connected to Test Cluster at 127.0.0.1:9042.
@@ -55,6 +56,7 @@ cqlsh> select cluster_name, listen_address from system.local;
 
 (1 rows)
 ```
+## Create a keyspace
 ```
 cqlsh> create keyspace tutorialspoint with replication = {'class':'SimpleStrategy', 'replication_factor' : 3};
 cqlsh> describe keyspaces;
@@ -62,6 +64,7 @@ cqlsh> describe keyspaces;
 tutorialspoint  system_auth  system_distributed
 system_schema   system       system_traces     
 ```
+## Create a table in a keyspace
 ```
 cqlsh> use tutorialspoint;
 ```
@@ -98,6 +101,8 @@ cqlsh:tutorialspoint> select * from emp;
 
 (3 rows)
 ```
+## Query with WHERE
+A WHERE clause can be used only on the columns that are part of the primary key or have a secondary index on them
 ```
 cqlsh:tutorialspoint> select * from emp where emp_id = 2;
 
@@ -124,6 +129,7 @@ cqlsh:tutorialspoint> select * from emp where emp_city = 'Hyderabad' ALLOW FILTE
 
 (2 rows)
 ```
+## Create another secondary index
 ```
 cqlsh:tutorialspoint> create index city on emp (emp_city);
 
@@ -142,5 +148,13 @@ cqlsh:tutorialspoint> select * from emp where emp_name = 'ram';
       1 | Hyderabad |      ram | 9848022338 |   50000
 
 (1 rows)
+```
+## Delete rows
+```
+cqlsh:tutorialspoint> delete * from emp where emp_name = 'ram';
+```
+## Delete the table:
+```
+cqlsh:tutorialspoint> truncate table emp;
 ```
 
