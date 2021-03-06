@@ -127,7 +127,6 @@ cqlsh:tutorialspoint> select * from emp where emp_city = 'Hyderabad' ALLOW FILTE
 ```
 cqlsh:tutorialspoint> create index city on emp (emp_city);
 
-```
 cqlsh:tutorialspoint> select * from emp where emp_city = 'Hyderabad';
 
  emp_id | emp_city  | emp_name | emp_phone  | emp_sal
