@@ -40,3 +40,89 @@ $ cqlsh
 ```
 # Tutorial
 https://www.tutorialspoint.com/cassandra/
+
+## Case study
+```
+lchen154@ubuntu:~$ cqlsh
+Connected to Test Cluster at 127.0.0.1:9042.
+```
+```
+cqlsh> select cluster_name, listen_address from system.local;
+
+ cluster_name | listen_address
+--------------+----------------
+ Test Cluster |      127.0.0.1
+
+(1 rows)
+```
+```
+cqlsh> create keyspace tutorialspoint with replication = {'class':'SimpleStrategy', 'replication_factor' : 3};
+cqlsh> describe keyspaces;
+
+tutorialspoint  system_auth  system_distributed
+system_schema   system       system_traces     
+```
+```
+cqlsh> use tutorialspoint;
+```
+```
+cqlsh:tutorialspoint> create table emp(
+                  ... emp_id int PRIMARY KEY,
+                  ... emp_name text,
+                  ... emp_city text,
+                  ... emp_sal varint,
+                  ... emp_phone varint
+                  ... );
+cqlsh:tutorialspoint> select * from emp;
+
+ emp_id | emp_city | emp_name | emp_phone | emp_sal
+--------+----------+----------+-----------+---------
+
+(0 rows)
+cqlsh:tutorialspoint> create index name on emp (emp_name);
+```
+```
+cqlsh:tutorialspoint> INSERT INTO emp (emp_id, emp_name, emp_city,
+                  ...    emp_phone, emp_sal) VALUES(1,'ram', 'Hyderabad', 9848022338, 50000);
+cqlsh:tutorialspoint> INSERT INTO emp (emp_id, emp_name, emp_city,
+                  ...    emp_phone, emp_sal) VALUES(2,'robin', 'Hyderabad', 9848022339, 40000);
+cqlsh:tutorialspoint> INSERT INTO emp (emp_id, emp_name, emp_city,
+                  ...    emp_phone, emp_sal) VALUES(3,'rahman', 'Chennai', 9848022330, 45000);
+cqlsh:tutorialspoint> select * from emp;
+
+ emp_id | emp_city  | emp_name | emp_phone  | emp_sal
+--------+-----------+----------+------------+---------
+      1 | Hyderabad |      ram | 9848022338 |   50000
+      2 | Hyderabad |    robin | 9848022339 |   40000
+      3 |   Chennai |   rahman | 9848022330 |   45000
+
+(3 rows)
+```
+```
+cqlsh:tutorialspoint> select * from emp where emp_id = 2;
+
+ emp_id | emp_city  | emp_name | emp_phone  | emp_sal
+--------+-----------+----------+------------+---------
+      2 | Hyderabad |    robin | 9848022339 |   40000
+
+(1 rows)
+cqlsh:tutorialspoint> select * from emp where emp_name = 'ram';
+
+ emp_id | emp_city  | emp_name | emp_phone  | emp_sal
+--------+-----------+----------+------------+---------
+      1 | Hyderabad |      ram | 9848022338 |   50000
+
+(1 rows)
+cqlsh:tutorialspoint> select * from emp where emp_city = 'Hyderabad';
+InvalidRequest: Error from server: code=2200 [Invalid query] message="Cannot execute this query as it might involve data filtering and thus may have unpredictable performance. If you want to execute this query despite the performance unpredictability, use ALLOW FILTERING"
+cqlsh:tutorialspoint> select * from emp where emp_city = 'Hyderabad' ALLOW FILTERING;
+
+ emp_id | emp_city  | emp_name | emp_phone  | emp_sal
+--------+-----------+----------+------------+---------
+      1 | Hyderabad |      ram | 9848022338 |   50000
+      2 | Hyderabad |    robin | 9848022339 |   40000
+
+(2 rows)
+```
+
+
