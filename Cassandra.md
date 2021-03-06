@@ -52,7 +52,7 @@ https://ford.udemy.com/course/learn-cassandra-from-scratch
 ## Case study
 ### cqlsh connect to a cluster
 ```
-lchen154@ubuntu:~$ cqlsh
+@ubuntu:~$ cqlsh
 Connected to Test Cluster at 127.0.0.1:9042.
 ```
 ```
