@@ -108,7 +108,10 @@ cqlsh:tutorialspoint> select * from emp;
 (3 rows)
 ```
 ### Query with WHERE
-A WHERE clause can be used only on the columns that are part of the primary key or have a secondary index on them
+A WHERE clause can be used only on the columns that are part of the primary key or have a secondary index on them.
+
+If it's forced to query with "ALLOW FILTERING", if no partition key, it will need to visit all nodes; if not clustering key or indexed, all columns will need to be re-sorted. 
+
 ```
 cqlsh:tutorialspoint> select * from emp where emp_id = 2;
 
