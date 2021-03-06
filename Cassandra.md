@@ -33,6 +33,12 @@ The default location of configuration files is /etc/cassandra.
 The default location of log and data directories is /var/log/cassandra/ and /var/lib/cassandra.
 
 Start-up options (heap size, etc) can be configured in /etc/default/cassandra.
+# Data model
+Columns - name-value pair, can be indexed
+Row - container for columns, referenced by primary key 
+Table - container for rows
+Keyspace - container for tables, can span one or more nodes
+Cluster - container for keyspace
 
 # Connect to the database
 ```
