@@ -38,3 +38,5 @@ Start-up options (heap size, etc) can be configured in /etc/default/cassandra.
 ```
 $ cqlsh
 ```
+# Tutorial
+https://www.tutorialspoint.com/cassandra/
