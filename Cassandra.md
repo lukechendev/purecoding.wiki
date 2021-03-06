@@ -157,4 +157,8 @@ cqlsh:tutorialspoint> delete * from emp where emp_name = 'ram';
 ```
 cqlsh:tutorialspoint> truncate table emp;
 ```
+### Delete a keyspace
+```
+drop keyspace tutorialspoint;
+```
 
