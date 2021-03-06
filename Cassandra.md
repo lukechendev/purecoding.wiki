@@ -210,3 +210,74 @@ CREATE TABLE tutorialspoint.books_by_author (
     AND read_repair_chance = 0.0
     AND speculative_retry = '99PERCENTILE';
 ```
+# Replication
+
+A coordinator node will use strategy and factor to coordinate replication
+
+## Replication strategy
+Decides which nodes will carry those copies
+
+SimpleStrategy
+
+NetworkTopologyStrategy
+
+## Replication factor
+Decides how many copies would be there
+
+# Write consistency
+Levels: One / All / Quoram / Local_Quoram / Each_Quoram
+
+# Read consistency
+Levels: One / All / Quoram / Local_Quoram (no Each_Quoram due to performance)
+
+Fastest provides data
+
+Replica nodes provide a hash of data
+
+# Gossip Protocol
+
+Nodes share information with each other
+
+Every second / moment nodes exchange gossips
+
+Accural failure detection model
+
+Gossiper - initiates a gossip session with any random node in the cluster
+
+# What happens to write
+
+Write -> Commit Logs -> Memtable -> SSTables
+
+One commit log per node
+
+One memtable per table
+
+SSTable Immutable (all delete/update is a write)
+
+# Storage
+
+Memory: Bloom Filter, MemTables, Row Cache, Key Cache, Partition Index Summary File
+
+Disk: Commit Logs, Data File, Partition Index File
+
+Bloom Filter, tells if a key is present or not on the node
+
+Row Cache, configurable All, None, N
+
+Key Cache, Key: partition key + value: location of data on disk, disable or enable
+
+Data File, actual data: partition and rows
+
+Partition Index File, location for row in the data file for a partition key
+
+Partition Index Summary File, Summary/Range of partition index
+
+Key Cache vs Partition Index File: when read
+
+# What happens to read
+
+
+
+
+
+
