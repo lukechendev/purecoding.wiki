@@ -1,7 +1,7 @@
 # Start
 
 ## Dev environment
-Visual Studio Code
+Work with "Visual Studio Code"
 
 https://code.visualstudio.com/docs
 
