@@ -167,4 +167,41 @@ cqlsh:tutorialspoint> truncate table emp;
 ```
 drop keyspace tutorialspoint;
 ```
+# Keys
+Partition key - decides how data is distributed across nodes
+Clustering key - decides how data is stored on a single node, rows are sorted by values of clustering keys
+```
+cqlsh:tutorialspoint> create table books_by_author (
+                  ... author_name TEXT,
+                  ... publish_year INT,
+                  ... book_id UUID,
+                  ... book_name TEXT,
+                  ... rating FLOAT,
+                  ... primary key((author_name), publish_year, book_id)
+                  ... ) with clustering order by (publish_year DESC, book_id ASC);
 
+cqlsh:tutorialspoint> describe table books_by_author;
+
+CREATE TABLE tutorialspoint.books_by_author (
+    author_name text,
+    publish_year int,
+    book_id uuid,
+    book_name text,
+    rating float,
+    PRIMARY KEY (author_name, publish_year, book_id)
+) WITH CLUSTERING ORDER BY (publish_year DESC, book_id ASC)
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy', 'max_threshold': '32', 'min_threshold': '4'}
+    AND compression = {'chunk_length_in_kb': '64', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND crc_check_chance = 1.0
+    AND dclocal_read_repair_chance = 0.1
+    AND default_time_to_live = 0
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair_chance = 0.0
+    AND speculative_retry = '99PERCENTILE';
+```
