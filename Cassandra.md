@@ -46,6 +46,7 @@ $ cqlsh
 ```
 # Tutorial
 https://www.tutorialspoint.com/cassandra/
+https://ford.udemy.com/course/learn-cassandra-from-scratch
 
 ## Case study
 ### cqlsh connect to a cluster
