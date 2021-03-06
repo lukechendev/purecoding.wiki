@@ -2,6 +2,7 @@
 
 ## Dev environment
 Visual Studio Code
+
 https://code.visualstudio.com/docs
 
 https://channel9.msdn.com/Blogs/dotnet/Get-started-VSCode-Csharp-NET-Core-Windows
