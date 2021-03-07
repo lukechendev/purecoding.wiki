@@ -303,6 +303,9 @@ Reduce the number of SSTable and improve read performance
 - Removes row with tombstones (tagged deleted rows)
 - Deletes old SSTables
 
+A simple scenario:
+SSTable 1 + SSTable2 to propergate with Compacted SSTable
+
 
          
 
