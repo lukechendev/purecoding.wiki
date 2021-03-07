@@ -282,7 +282,7 @@ Read -> Row Cache Enabled? -yes> Found in Row Cache -yes> Client
                 |                       |                   ^
                 no                      no                  |
                 V                       |                   |
-     |----Bloom Filter? <---------------|                    |
+     |----Bloom Filter? <---------------|                   |
      |______^    |                                          |
 Scan for BF of   |                                          | 
 next SSTable     |                                          |
@@ -296,6 +296,12 @@ next SSTable     |                                          |
 
 # Compaction
 
+Reduce the number of SSTable and improve read performance
+
+- Merges data based on the partition key
+- Keep the data with the latest timestamp
+- Removes row with tombstones (tagged deleted rows)
+- Deletes old SSTables
 
 
          
