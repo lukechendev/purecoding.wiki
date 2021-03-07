@@ -275,7 +275,7 @@ Partition Index Summary File, Summary/Range of partition index
 Key Cache vs Partition Index File: when read
 
 # What happens to read
-
+```
 Read -> Row Cache Enabled? -yes> Found in Row Cache -yes> Client
                 |                       |                   ^
                 no                      no                  |
@@ -290,6 +290,9 @@ next SSTable     |                                          |
                  no                          |
                  V                           |
       Partition Index Summary File --yes-> Partition Index File
+```
+
+# Compaction
 
 
 
