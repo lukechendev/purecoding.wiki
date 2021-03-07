@@ -262,7 +262,7 @@ Disk: Commit Logs, Data File, Partition Index File
 
 Bloom Filter, tells if a key is present or not on the node
 
-Row Cache, configurable All, None, N
+Row Cache, configurable All / None / N
 
 Key Cache, Key: partition key + value: location of data on disk, disable or enable
 
@@ -276,6 +276,24 @@ Key Cache vs Partition Index File: when read
 
 # What happens to read
 
+Read -> Row Cache Enabled? -yes> Found in Row Cache -yes> Client
+                |                       |                   ^
+                no                      no                  |
+                V                       |                   |
+     |----Bloom Filter? <---------------|                    |
+     |______^    |                                          |
+Scan for BF of   |                                          | 
+next SSTable     |                                          |
+                 V                                          |
+        Partition Key Cache? ----yes--> Data File ----------|
+                 |                           ^
+                 no                          |
+                 V                           |
+      Partition Index Summary File --yes-> Partition Index File
+
+
+
+         
 
 
 
