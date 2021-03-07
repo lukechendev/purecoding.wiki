@@ -254,13 +254,13 @@ One memtable per table
 
 SSTable Immutable (all delete/update is a write)
 
-# Storage
+# Storage & SStable
 
 Memory: Bloom Filter, MemTables, Row Cache, Key Cache, Partition Index Summary File
 
 Disk: Commit Logs, Data File, Partition Index File
 
-Bloom Filter, tells if a key is present or not on the node
+Bloom Filter, per SSTable, tells if a key is present or not on the node
 
 Row Cache, configurable All / None / N
 
@@ -272,7 +272,9 @@ Partition Index File, location for row in the data file for a partition key
 
 Partition Index Summary File, Summary/Range of partition index
 
-Key Cache vs Partition Index File: when read
+Key Cache vs Partition Index File: Key cache is in memory and partition index file is on disk
+
+SSTable, Sorted Strings Table, a file of key/value string pairs, sorted by keys
 
 # What happens to read
 ```
