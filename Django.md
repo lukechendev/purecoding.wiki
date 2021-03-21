@@ -10,3 +10,19 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> print(django.get_version())
 3.1.7
 ```
+# Getting started
+https://www.djangoproject.com/start/
+
+## Tutorial
+https://docs.djangoproject.com/en/3.1/intro/tutorial01/
+```
+$ django-admin startproject mysite
+$ pwd
+/home/lchen154/workspace/django
+```
+
+
+
+
+
+
