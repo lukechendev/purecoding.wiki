@@ -112,6 +112,26 @@ Now, run
 http://127.0.0.1:8899/polls/
 
 ### Connect to MySQL
+Install MySQL
+
+Install mysqlclient
+https://pypi.org/project/mysqlclient/
+```
+sudo apt-get install python3-dev default-libmysqlclient-dev build-essential
+pip install mysqlclient
+```
+
+Grant all privileges to the user
+```
+mysql> GRANT ALL on *.* TO 'mysqluser1'@'localhost' WITH GRANT OPTION;
+mysql> FLUSH PRIVILEGES;
+```
+
+Create DB
+```
+mysql> create database mypolldb;
+```
+
 Modify 'mypoll/settings.py'
 ```
 DATABASES = {
@@ -129,6 +149,16 @@ DATABASES = {
     }
 }
 ```
+### Install Apps
+```
+$ python manage.py migrate
+```
+
+### Restart the server
+```
+$ python manage.py runserver 0:8899
+```
+
 
 
 
