@@ -173,10 +173,24 @@ mysql> show tables;
 10 rows in set (0.01 sec)
 ```
 
-
 ### Restart the server
 ```
 $ python manage.py runserver 0:8899
+```
+
+### Add the polls app
+Add the app config to mypolls/settings.py
+'polls.apps.PollsConfig' points to 'polls/apps.py' > 'PollsConfig'
+```
+INSTALLED_APPS = [
+    'polls.apps.PollsConfig',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
 ```
 
 
