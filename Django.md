@@ -23,6 +23,22 @@ https://www.djangoproject.com/start/
 ## Tutorial
 https://docs.djangoproject.com/en/3.2/intro/tutorial01/
 
+### Network Config
+UFW Firewall Rules
+
+https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-18-04
+https://linuxize.com/post/how-to-list-and-delete-ufw-firewall-rules/
+
+```
+$ sudo ufw status verbose
+
+$ sudo ufw enable
+
+$ sudo ufw default deny incoming
+
+$ sudo ufw allow 8899
+```
+
 ### Setup
 To create a site
 ```
@@ -48,10 +64,10 @@ python manage.py runserver 8899
 python manage.py runserver 0:8899
 ```
 
-To run server with port
-```
-python manage.py runserver 8899
-```
+Internally, go to visit
+http://10.0.0.44:8899/
+
+
 
 
 
