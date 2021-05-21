@@ -111,5 +111,24 @@ urlpatterns = [
 Now, run
 http://127.0.0.1:8899/polls/
 
+### Connect to MySQL
+Modify 'mypoll/settings.py'
+```
+DATABASES = {
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.sqlite3',
+    #     'NAME': BASE_DIR / 'db.sqlite3',
+    # }
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'mypolldb',
+        'USER': 'mysqluser1',
+        'PASSWORD': 'testtest1',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
+    }
+}
+```
+
 
 
