@@ -10,6 +10,13 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> print(django.get_version())
 3.1.7
 ```
+Upgrade to the latest
+```
+$ python -m pip install -U Django
+$ python -m django --version
+3.2.3
+```
+
 # Getting started
 https://www.djangoproject.com/start/
 
