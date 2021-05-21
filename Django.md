@@ -40,7 +40,7 @@ $ sudo ufw allow 8899
 ```
 Go to mysmypoll/settings.py, and add to ALLOWED_HOSTS
 ```
-ALLOWED_HOSTS = ['173.34.177.157', '10.0.0.44', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['xxx.xxx.xxx.xxx', 'localhost', '127.0.0.1']
 ```
 
 ### Setup
@@ -69,7 +69,7 @@ python manage.py runserver 0:8899
 ```
 
 Internally, go to visit
-http://10.0.0.44:8899/
+http://127.0.0.1:8899/
 
 ### Create app
 Create the "polls" app
@@ -109,7 +109,7 @@ urlpatterns = [
 ]
 ```
 Now, run
-http://10.0.0.44:8899/polls/
+http://127.0.0.1:8899/polls/
 
 
 
