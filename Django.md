@@ -109,9 +109,7 @@ urlpatterns = [
 ]
 ```
 Now, run
-https://account.godaddy.com/products
-
-
+http://10.0.0.44:8899/polls/
 
 
 
