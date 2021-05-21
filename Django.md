@@ -38,6 +38,10 @@ $ sudo ufw default deny incoming
 
 $ sudo ufw allow 8899
 ```
+Go to mysmypoll/settings.py, and add to ALLOWED_HOSTS
+```
+ALLOWED_HOSTS = ['173.34.177.157', '10.0.0.44', 'localhost', '127.0.0.1']
+```
 
 ### Setup
 To create a site
@@ -67,8 +71,45 @@ python manage.py runserver 0:8899
 Internally, go to visit
 http://10.0.0.44:8899/
 
+### Create app
+Create the "polls" app
+```
+$ python manage.py startapp polls
+```
+
+Add the "index" view to polls/views.py
+```
+polls/views.py¶
+from django.http import HttpResponse
 
 
+def index(request):
+    return HttpResponse("Hello, world. You're at the polls index.")
+```
+
+Create a URLconf in the polls directory, create a file called urls.py.
+```cc
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+]
+```
+
+And, point the URLconf at the polls.urls module, in mysite/urls.py.
+```
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path('polls/', include('polls.urls')),
+    path('admin/', admin.site.urls),
+]
+```
+Now, run
+https://account.godaddy.com/products
 
 
 
