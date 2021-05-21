@@ -153,6 +153,26 @@ DATABASES = {
 ```
 $ python manage.py migrate
 ```
+In MySQL, you'll see
+```
+mysql> show tables;
++----------------------------+
+| Tables_in_mypolldb         |
++----------------------------+
+| auth_group                 |
+| auth_group_permissions     |
+| auth_permission            |
+| auth_user                  |
+| auth_user_groups           |
+| auth_user_user_permissions |
+| django_admin_log           |
+| django_content_type        |
+| django_migrations          |
+| django_session             |
++----------------------------+
+10 rows in set (0.01 sec)
+```
+
 
 ### Restart the server
 ```
