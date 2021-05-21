@@ -48,6 +48,11 @@ Uptime:			25 min 7 sec
 Threads: 2  Questions: 35  Slow queries: 0  Opens: 130  Flush tables: 3  Open tables: 51  Queries per second avg: 0.023
 ```
 
+```
+$ mysql -u mysqluser1 -p
+Enter password: testtest1
+```
+
 MySQL sample db
 https://dev.mysql.com/doc/employee/en/employees-installation.html
 
