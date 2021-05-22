@@ -51,6 +51,16 @@ Go to mysmypoll/settings.py, and add to ALLOWED_HOSTS
 ALLOWED_HOSTS = ['xxx.xxx.xxx.xxx', 'localhost', '127.0.0.1']
 ```
 
+Go to mypolls/settings.py, and make sure the TIME_ZONE is set correctly
+
+https://docs.djangoproject.com/en/3.2/ref/settings/#std:setting-TIME_ZONE
+
+https://gist.github.com/heyalexej/8bf688fd67d7199be4a1682b3eec7568
+```
+# TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/New_York'
+```
+
 ### Setup
 To create a site
 ```
