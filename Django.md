@@ -231,6 +231,107 @@ The three-step guide to making model changes:
 * Run ```python manage.py makemigrations``` to create migrations for those changes
 * Run ```python manage.py migrate``` to apply those changes to the database
 
+### Play with Django
+Invoke the python shell
+```
+$ python manage.py shell
 
+In [1]: from polls.models import Choice, Question
 
+In [2]: Question.objects.all()
+Out[2]: <QuerySet []>
+
+In [3]: from django.utils import timezone
+
+In [4]: q = Question(question_text="What's new?", pub_date=timezone.now())
+
+In [5]: q.save()
+
+In [6]: q.id
+Out[6]: 1
+
+In [7]: q.question_text
+Out[7]: "What's new?"
+
+In [8]: q.pub_date
+Out[8]: datetime.datetime(2021, 5, 22, 0, 49, 43, 820343, tzinfo=<UTC>)
+
+In [9]: q.question_text = "What's up?"
+
+In [10]: q.save()
+
+In [11]: Question.objects.all()
+Out[11]: <QuerySet [<Question: Question object (1)>]>
+
+In [12]: q.question_text
+Out[12]: "What's up?"
+```
+
+Shell example 2
+```
+$ python manage.py shell
+
+In [1]: from polls.models import Choice, Question
+
+In [2]: Question.objects.all()
+Out[2]: <QuerySet [<Question: What's up?>]>
+
+In [3]: Question.objects.filter(id=1)
+Out[3]: <QuerySet [<Question: What's up?>]>
+
+In [5]: Question.objects.filter(question_text__startswith='What')
+Out[5]: <QuerySet [<Question: What's up?>]>
+
+In [6]: from django.utils import timezone
+
+In [7]: current_year = timezone.now().year
+
+In [8]: Question.objects.get(pub_date__year=current_year)
+Out[8]: <Question: What's up?>
+
+In [9]: Question.objects.get(id=2)
+---------------------------------------------------------------------------
+DoesNotExist                              Traceback (most recent call last)
+...
+DoesNotExist: Question matching query does not exist.
+
+In [10]: Question.objects.get(pk=1)
+Out[10]: <Question: What's up?>
+
+In [11]: q = Question.objects.get(pk=1)
+
+In [12]: q.was_published_recently()
+Out[12]: True
+
+In [13]: q = Question.objects.get(pk=1)
+    ...: 
+
+In [14]: q.choice_set.all()
+Out[14]: <QuerySet []>
+
+In [15]: q.choice_set.create(choice_text='Not much', votes=0)
+Out[15]: <Choice: Not much>
+
+In [16]: q.choice_set.create(choice_text='The sky', votes=0)
+Out[16]: <Choice: The sky>
+
+In [17]: c = q.choice_set.create(choice_text='Just hacking again', votes=0)
+
+In [18]: c.question
+Out[18]: <Question: What's up?>
+
+In [19]: q.choice_set.all()
+Out[19]: <QuerySet [<Choice: Not much>, <Choice: The sky>, <Choice: Just hacking again>]>
+
+In [20]: q.choice_set.count()
+Out[20]: 3
+
+In [21]: Choice.objects.filter(question__pub_date__year=current_year)
+Out[21]: <QuerySet [<Choice: Not much>, <Choice: The sky>, <Choice: Just hacking again>]>
+
+In [22]: c = q.choice_set.filter(choice_text__startswith='Just hacking')
+
+In [23]: c.delete()
+Out[23]: (1, {'polls.Choice': 1})
+```
 
