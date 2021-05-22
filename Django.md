@@ -335,3 +335,33 @@ In [23]: c.delete()
 Out[23]: (1, {'polls.Choice': 1})
 ```
 
+## Django Admin
+Create an admin user
+```
+$ python manage.py createsuperuser
+Username (leave blank to use 'lchen154'): admin
+Email address: admin@mypoll.com 
+Password: testtest1
+Password (again): testtest1
+This password is too common.
+Bypass password validation and create user anyway? [y/N]: y
+Superuser created successfully.
+```
+Launch the server and go to http://127.0.0.1:8899/admin/
+Created two groups and users:
+"Choice Content Owner"
+  cowner1/d9s0d9a-3
+  cowner2/slwl23ljsid0
+"Question Content Owner"
+  qowner1/asklh9231kl
+  qowner2/saweidj2332l
+
+
+## References
+https://docs.djangoproject.com/en/3.2/ref/models/relations/
+https://docs.djangoproject.com/en/3.2/topics/db/queries/#field-lookups-intro
+https://docs.djangoproject.com/en/3.2/topics/db/queries/
+
+
+
+
