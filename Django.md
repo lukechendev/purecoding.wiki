@@ -65,7 +65,7 @@ TIME_ZONE = 'America/New_York'
 To create a site
 ```
 $ pwd
-/home/lchen154/workspace/django
+/home/<username>/workspace/django
 $ django-admin startproject mypoll
 ```
 
@@ -161,7 +161,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'mypolldb',
         'USER': 'mysqluser1',
-        'PASSWORD': 'testtest1',
+        'PASSWORD': '<your_password>',
         'HOST': '127.0.0.1',
         'PORT': '3306',
     }
@@ -358,10 +358,10 @@ Out[23]: (1, {'polls.Choice': 1})
 ### Create an admin user
 ```
 $ python manage.py createsuperuser
-Username (leave blank to use 'lchen154'): admin
+Username (leave blank to use '<username>'): admin
 Email address: admin@mypoll.com 
-Password: testtest1
-Password (again): testtest1
+Password: <your_password>
+Password (again): <your_password>
 This password is too common.
 Bypass password validation and create user anyway? [y/N]: y
 Superuser created successfully.
