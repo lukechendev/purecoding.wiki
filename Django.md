@@ -348,6 +348,7 @@ Bypass password validation and create user anyway? [y/N]: y
 Superuser created successfully.
 ```
 Launch the server and go to http://127.0.0.1:8899/admin/
+```
 Created two groups and users:
 "Choice Content Owner"
   cowner1/d9s0d9a-3
@@ -355,7 +356,7 @@ Created two groups and users:
 "Question Content Owner"
   qowner1/asklh9231kl
   qowner2/saweidj2332l
-
+```
 
 ## References
 https://docs.djangoproject.com/en/3.2/ref/models/relations/
