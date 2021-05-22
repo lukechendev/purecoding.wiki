@@ -215,7 +215,21 @@ ALTER TABLE `polls_choice` ADD CONSTRAINT `polls_choice_question_id_c5b4b260_fk_
 
 Use ```python manage.py check``` to check for any problems in the project without making migrations or touching the database.
 
+Run migrate to create model tables
+```
+$ python manage.py migrate
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, polls, sessions
+Running migrations:
+  Applying polls.0001_initial... OK
+```
 
+### Guide to making model changes
+The three-step guide to making model changes:
+
+Change your models (in models.py).
+Run ```python manage.py makemigrations``` to create migrations for those changes
+Run ```python manage.py migrate``` to apply those changes to the database.
 
 
 
