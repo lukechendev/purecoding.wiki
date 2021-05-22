@@ -199,7 +199,7 @@ $ python manage.py makemigrations polls
 ```
 The migration file is in polls/migrations/0001_initial.py
 
-Use the sqlmigrate command to print out what SQL Django is going to do
+_Use the sqlmigrate command to print out what SQL Django is going to do_
 ```
 $ python manage.py sqlmigrate polls 0001
 --
@@ -213,6 +213,7 @@ CREATE TABLE `polls_choice` (`id` bigint AUTO_INCREMENT NOT NULL PRIMARY KEY, `c
 ALTER TABLE `polls_choice` ADD CONSTRAINT `polls_choice_question_id_c5b4b260_fk_polls_question_id` FOREIGN KEY (`question_id`) REFERENCES `polls_question` (`id`);
 ```
 
+Use ```python manage.py check``` to check for any problems in the project without making migrations or touching the database.
 
 
 
