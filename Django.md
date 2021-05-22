@@ -24,6 +24,7 @@ https://www.djangoproject.com/start/
 https://docs.djangoproject.com/en/3.2/intro/tutorial01/
 
 The tutorial ends with:
+
 http://10.0.0.44:8899/admin/
 
 http://10.0.0.44:8899/polls/
