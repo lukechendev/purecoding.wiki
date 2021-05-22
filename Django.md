@@ -344,7 +344,8 @@ Out[23]: (1, {'polls.Choice': 1})
 ```
 
 ## Django Admin
-Create an admin user
+
+### Create an admin user
 ```
 $ python manage.py createsuperuser
 Username (leave blank to use 'lchen154'): admin
@@ -365,6 +366,15 @@ Created two groups and users:
   qowner1/asklh9231kl
   qowner2/saweidj2332l
 ```
+### Make the poll app modifiable in the admin
+To tell the admin that Question objects have an admin interface, modify 'polls/admin.py'
+```
+from django.contrib import admin
+from .models import Question
+
+admin.site.register(Question)
+```
+
 
 ## References
 https://docs.djangoproject.com/en/3.2/ref/models/relations/
