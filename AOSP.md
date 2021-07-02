@@ -1,9 +1,11 @@
 # Setup repo
 https://source.android.com/setup/develop#installing-repo
 
-## Build envirnment
+## Build environment
 ```
 sudo apt-get install git-core gnupg flex bison build-essential zip curl zlib1g-dev gcc-multilib g++-multilib libc6-dev-i386 lib32ncurses5-dev x11proto-core-dev libx11-dev lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig
+
+sudo apt-get install 
 ```
 
 ## Installing repo
@@ -29,9 +31,11 @@ git config --global user.email you@example.com
 
 repo init -u https://android.googlesource.com/platform/manifest
 repo init -u https://android.googlesource.com/platform/manifest -b master
+repo init -u https://android.googlesource.com/platform/manifest -b master --partial-clone --clone-filter=blob:limit=10M
 
-repo sync -j8
+repo sync -c -j8
 ```
+Installation size: ~80 GB
 
 ## Building Android
 ```
@@ -40,6 +44,9 @@ source build/envsetup.sh
 hmm
 
 lunch
+lunch aosp_x86_64-eng
 
+m -j8
 
+emulator -show-kernel -verbose -writable-system
 ```
