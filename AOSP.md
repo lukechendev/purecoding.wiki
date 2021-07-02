@@ -48,5 +48,6 @@ lunch aosp_x86_64-eng
 
 m -j8
 
+emulator
 emulator -show-kernel -verbose -writable-system
 ```
