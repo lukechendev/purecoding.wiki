@@ -114,8 +114,7 @@ Prepare pngs in parts
 Prepare desc.txt
 
 https://android.googlesource.com/platform/frameworks/base/+/master/cmds/bootanimation/FORMAT.md
-```
-```
+
 And zip all into a zip file
 ```
 zip -r -Z store bootanimation.zip desc.txt part0 part1 part2 part3
