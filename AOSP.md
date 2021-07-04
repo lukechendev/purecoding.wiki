@@ -89,3 +89,8 @@ m -j8
 emulator
 emulator -show-kernel -verbose -writable-system
 ```
+Target image path
+```
+~/aosp/out/target/product/generic_x86_64
+```
+
