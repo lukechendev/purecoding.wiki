@@ -102,11 +102,22 @@ Put apk, Android.mk in:
 ~/aosp/packages/apps/Car/<AppName>/
 ```
 Add the product to:
-```
+
 ~/aosp/packages/services/Car/car_product/build/car.mk
 ```
+PRODUCT_PACKAGES += MyDice
+```
+
 # Boot animation
 https://android.googlesource.com/platform/frameworks/base/+/master/cmds/bootanimation/FORMAT.md
 ```
 ~/aosp/packages/services/Car/car_product/bootanimations/bootanimation-832.zip
+```
+Add the zip to:
+
+~/aosp/packages/services/Car/car_product/build/car.mk
+```
+# Boot animation
+PRODUCT_COPY_FILES += \
+    packages/services/Car/car_product/bootanimations/bootanimation-832.zip:system/media/bootanimation.zip
 ```
