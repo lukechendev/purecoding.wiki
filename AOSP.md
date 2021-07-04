@@ -96,4 +96,16 @@ Target image path
 ~/aosp/out/target/product/generic_x86_64
 ~/aosp/out/target/product/generic_car_x86_64
 ```
-
+# Prebuilt Apps
+Put apk, Android.mk in:
+```
+~/aosp/packages/apps/Car/<AppName>/
+```
+Add the product to:
+```
+~/aosp/packages/services/Car/car_product/build/car.mk
+```
+# Boot animation
+```
+~/aosp/packages/services/Car/car_product/bootanimations/bootanimation-832.zip
+```
