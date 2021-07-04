@@ -84,6 +84,7 @@ hmm
 
 lunch
 lunch aosp_x86_64-eng
+lunch aosp_car_x86_64-userdebug
 
 m -j8
 
@@ -93,5 +94,6 @@ emulator -show-kernel -verbose -writable-system
 Target image path
 ```
 ~/aosp/out/target/product/generic_x86_64
+~/aosp/out/target/product/generic_car_x86_64
 ```
 
