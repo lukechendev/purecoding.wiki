@@ -106,6 +106,7 @@ Add the product to:
 ~/aosp/packages/services/Car/car_product/build/car.mk
 ```
 # Boot animation
+https://android.googlesource.com/platform/frameworks/base/+/master/cmds/bootanimation/FORMAT.md
 ```
 ~/aosp/packages/services/Car/car_product/bootanimations/bootanimation-832.zip
 ```
