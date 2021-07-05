@@ -89,6 +89,7 @@ lunch aosp_car_x86_64-userdebug
 m -j8
 
 emulator
+emulator -no-snapshot-load
 emulator -show-kernel -verbose -writable-system
 ```
 Target image path
